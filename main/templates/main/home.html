@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block body_class %}home-page{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    {% if request.user.is_authenticated %}
+    <div id="notif" class="mb-4">
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white fw-bold d-flex justify-content-between">
+                📩 Bildirishnomalar
+
+                {% if notif_count > 0 %}
+                <span class="badge bg-danger">{{ notif_count }}</span>
+                {% endif %}
+            </div>
+
+            <div class="card-body">
+
+                {% if notifications %}
+                {% for n in notifications %}
+                <div class="mb-2 p-2 border rounded">
+                    {{ n.text }}
+                </div>
+                {% endfor %}
+                {% else %}
+                <p class="text-muted mb-0">Xabar yo‘q</p>
+                {% endif %}
+
+                {% if notif_count > 0 %}
+                <a href="{% url 'clear_notifications' %}" class="btn btn-danger mt-3">
+                    🧹 Tozalash
+                </a>
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+    {% endif %}
+
+    <div class="row">
+
+        <!-- CATEGORY -->
+        <div class="col-lg-3 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white fw-bold">
+                    Kategoriyalar
+                </div>
+
+                <div class="list-group list-group-flush">
+
+                    {% for category in categories %}
+                    <a href="{% url 'category_filter' category.pk %}"
+                       class="list-group-item list-group-item-action d-flex justify-content-between align-items-center custom-category {% if pk and pk == category.pk %}active-category{% endif %}">
+
+                        <span>{{ category.name }}</span>
+
+                        <span class="badge bg-secondary rounded-pill">
+                            {{ category.ads.count }}
+                        </span>
+
+                    </a>
+                    {% endfor %}
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ADS -->
+        <div class="col-lg-9">
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+
+                {% for ad in page.object_list %}
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0">
+                        <!-- IMAGE + HEART (like/bookmark) -->
+                        <div style="position: relative; height: 200px; overflow: hidden;">
+                            {% if ad.image %}
+                            <img src="{{ ad.image.url }}" class="w-100 h-100 object-fit-cover">
+                            {% else %}
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR96Le-0CPBRc95CATaOHn69gfZ5YcXGb7Zrg&s"
+                                 class="w-100 h-100 object-fit-cover">
+                            {% endif %}
+
+
+                            <a href="{% url 'ad_mark' ad.pk %}"
+                               style="position: absolute;
+                top: 10px;
+                right: 10px;
+                width: 36px;
+                height: 36px;
+                background: rgba(255,255,255,0.85);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+                backdrop-filter: blur(4px);">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     width="18" height="18"
+                                     viewBox="0 0 24 24"
+                                     fill="{% if ad.like %}red{% else %}none{% endif %}"
+                                     stroke="#555"
+                                     stroke-width="2"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <!-- BODY -->
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-truncate fw-bold">{{ ad.name }}</h5>
+                            <p class="card-text text-muted small" style="min-height: 60px;">
+                                {{ ad.description|truncatewords:15 }}
+                            </p>
+                            <div class="mt-auto">
+                                <a href="{% url 'ad_detail' ad.pk %}" class="btn btn-outline-primary w-100">Batafsil</a>
+                            </div>
+                        </div>
+
+                        <!-- FOOTER -->
+                        <div class="card-footer bg-white border-0 text-end">
+                            <small class="text-muted">{{ ad.updated_at }}</small>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+            <div class="mt-4">
+                {% include 'main/components/_pagination.html' %}
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

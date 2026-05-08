@@ -1,0 +1,126 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+    <div class="container-fluid">
+
+        <!-- LOGO -->
+        <a class="navbar-brand fw-bold text-primary" href="/">EloHub</a>
+
+        <!-- MOBILE BUTTON -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- MENU -->
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+            <!-- LEFT SIDE -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <!-- HOME -->
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active fw-bold text-primary{% endif %}"
+                       href="{% url 'home' %}">
+                        Home
+                    </a>
+                </li>
+
+                <!-- ADD AD -->
+                {% if request.user.is_staff %}
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                    <a class="btn btn-success"
+                       href="{% url 'ad_plus' %}">
+                        + E'lon qo'shish
+                    </a>
+                </li>
+                {% endif %}
+
+                {% if request.user.is_authenticated and request.path in '/'%}
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                    <a class="btn btn-success"
+                       href="?ad_marks=mine">
+                        Saralanganlar ❤
+                    </a>
+                </li>
+                {% endif %}
+
+                <!-- ADD CATEGORY -->
+                {% if request.user.is_staff %}
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                    <a class="btn btn-primary"
+                       href="{% url 'add_category' %}">
+                        + Category qo'shish
+                    </a>
+                </li>
+                {% endif %}
+
+                <!-- CATEGORY ACTION -->
+                {% if request.user.is_staff and request.resolver_match.url_name == 'category_filter' %}
+                <li class="nav-item dropdown ms-lg-3 mt-2 mt-lg-0">
+                    <a class="btn btn-warning dropdown-toggle"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown">
+                        ⚙ Category Actions
+                    </a>
+
+                    <ul class="dropdown-menu shadow">
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="{% url 'category_update' pk=pk %}">
+                                ✏ O'zgartirish
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item text-danger"
+                               href="{% url 'category_delete' pk=pk %}">
+                                🗑 O'chirish
+                            </a>
+                        </li>
+
+                    </ul>
+                </li>
+                {% endif %}
+
+            </ul>
+
+            <form class="d-flex" onsubmit="return false;">
+
+                <input class="form-control me-2"
+                       type="search"
+                       placeholder="Qidiruv tez kunda..."
+                       disabled>
+
+                <button class="btn btn-outline-secondary"
+                        type="button"
+                        disabled>
+                    🔍 Search
+                </button>
+
+            </form>
+
+            <!-- NOTIFICATION -->
+            {% if request.user.is_authenticated %}
+            <div class="ms-3 position-relative">
+
+                <a href="{% url 'home' %}#notif"
+                   class="btn btn-outline-dark">
+
+                    🔔
+
+                    {% if notif_count > 0 %}
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+            {{ notif_count }}
+        </span>
+                    {% endif %}
+
+                </a>
+
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</nav>

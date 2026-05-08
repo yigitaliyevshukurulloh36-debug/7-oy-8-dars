@@ -1,0 +1,255 @@
+{% extends 'base.html' %}
+
+{% block body_class %}ad-detail-page{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- Breadcrumb -->
+    <div class="mb-4">
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-sm">Bosh sahifa</a>
+        <a href="{% url 'category_filter' ad.category.pk %}" class="btn btn-outline-primary btn-sm">
+            {{ ad.category.name }}
+        </a>
+    </div>
+
+    <div class="row g-5">
+
+        <!-- LEFT -->
+        <div class="col-lg-8">
+
+            <h2 class="fw-bold mb-3">{{ ad.name }}</h2>
+
+            <!-- IMAGE -->
+            <div class="rounded-4 overflow-hidden shadow-sm mb-4">
+                {% if ad.image %}
+                <img src="{{ ad.image.url }}" class="w-100" style="height: 400px; object-fit: cover;">
+                {% else %}
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR96Le-0CPBRc95CATaOHn69gfZ5YcXGb7Zrg&s"
+                     class="w-100" style="height: 400px; object-fit: cover;">
+                {% endif %}
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="bg-white p-4 rounded-4 shadow-sm mb-4">
+                <h5 class="fw-bold mb-3">Tavsif:</h5>
+                <p class="text-muted" style="line-height: 1.8;">
+                    {{ ad.description|default:"Ma'lumot mavjud emas" }}
+                </p>
+
+                <h5>video:</h5>
+
+                {% if ad.video %}
+                <video width="500" height="250" controls>
+                    <source src="{{ ad.video.url }}" type="video/mp4">
+                    Sizning brauzeringiz video qo‘llamaydi
+                </video>
+                {% else %}
+                <p class="text-muted">Video mavjud emas</p>
+                {% endif %}
+
+
+                <div class="card-body">
+
+                    {% if request.user.is_authenticated %}
+                    <form method="post" action="{% url 'create_comment' ad.pk %}">
+                        {% csrf_token %}
+
+                        {{ form.as_p }}
+
+                        <button class="btn btn-info">Saqlash</button>
+                    </form>
+                    {% else %}
+                    <p>Izoh qoldirish uchun login qiling 👉<a href="">Login</a></p>
+                    {% endif %}
+                    <p>Bildirilgan fikrlar soni: {{ comment_count }} </p>
+                    <div class="mb-3">
+<!--                        bu joyda gpt ni  mukammal yordami kerak bo'ldi 😁
+                            lekin holatni tushunishga harakat qildim
+                            aslida osson ish ekan !-->
+                        {% for i in "12345" %}
+                        <a href="{% url 'rate_ad' ad.pk forloop.counter %}"
+                           style="font-size: 25px; text-decoration: none;">
+                            {% if user_rating and forloop.counter <= user_rating %}
+                            ⭐
+                            {% else %}
+                            ☆
+                            {% endif %}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                {% for comment in comments %}
+                <div class="card mb-3 shadow-sm">
+                    <div class="card-body">
+
+                        <!-- TEXT -->
+                        <p class="mb-2">{{ comment.text }}</p>
+
+
+                        <div>
+                            <a href="{% url 'comment_like' comment.pk %}" class="btn btn-light">
+                                {% if request.user in comment.likes.all %}
+                                ❤️
+                                {% else %}
+                                🤍
+                                {% endif %}
+                            </a>
+                            <span>{{ comment.total_likes }}</span>
+                        </div>
+
+
+                        <!-- FOOTER -->
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <!-- LEFT -->
+                            <small class="text-muted">
+                                Yaratilgan vaxt: {{ comment.created }}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                {% if comment.edited %}
+                                Tahrirlangan vaxt: {{ comment.updated }}
+                                {% endif %}
+                            </small>
+
+                            <!-- RIGHT -->
+                            <div>
+                                <span class="text-muted">by:</span>
+                                <a href="" class="btn btn-light">{{ comment.user.username }}</a>
+                                {% if comment.user == request.user %}
+                                <a href="{% url 'update_comment' comment.pk %}" class="btn btn-sm btn-warning">✏️</a>
+                                {% endif %}
+
+                                {% if comment.user == request.user or request.user.is_superuser %}
+                                <a href="{% url 'delete_comment' comment.pk %}" class="btn btn-sm btn-danger">🗑️</a>
+                                {% endif %}
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+
+            <!-- FULL INFO -->
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <div class="bg-light p-3 rounded-4 shadow-sm">
+                        <small class="text-muted">Narxi</small>
+                        <h5 class="fw-bold text-primary mb-0">{{ ad.price }} so'm</h5>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="bg-light p-3 rounded-4 shadow-sm">
+                        <small class="text-muted">Kategoriya</small>
+                        <h5 class="fw-bold mb-0">{{ ad.category.name }}</h5>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="bg-light p-3 rounded-4 shadow-sm">
+                        <small class="text-muted">Yaratilgan vaqt</small>
+                        <h6 class="fw-bold mb-0">
+                            {{ ad.created_at|date:"d.m.Y H:i" }}
+                        </h6>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="bg-light p-3 rounded-4 shadow-sm">
+                        <small class="text-muted">Oxirgi yangilanish</small>
+                        <h6 class="fw-bold mb-0">
+                            {{ ad.updated_at|date:"d.m.Y H:i" }}
+                        </h6>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="col-lg-4">
+
+            <div class="position-sticky" style="top: 20px;">
+
+                <!-- PRICE -->
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                    <div class="text-muted">Narxi</div>
+                    <div class="display-6 fw-bold text-primary">
+                        {{ ad.price }} so'm
+                    </div>
+                </div>
+                <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                    <div class="text-muted">Foydalanuvchi:</div>
+                    <div class="display-6 fw-bold text-primary">
+
+<!--bu joyda bog;lanishlarni qoshdim-->
+                        {% for author in ad.authors.all %}
+
+                        <div class="mb-3">
+                            <p class="fw-bold">{{ author.full_name }}</p>
+
+                            {% if author.telegram %}
+                            <a href="https://t.me/{{ author.telegram }}" target="_blank"
+                               class="btn btn-primary w-100 mb-2">
+                                📩 Telegram orqali bog‘lanish
+                            </a>
+                            {% endif %}
+
+                            <!-- TELEFON -->
+                            {% if author.phone %}
+                            <a href="tel:{{ author.phone }}"
+                               class="btn btn-success w-100 mb-2">
+                                📞 Telefon raqam orqali bo'glanish
+                            </a>
+                            {% endif %}
+
+                            <!-- EMAIL -->
+                            {% if author.email %}
+                            <a href="mailto:{{ author.email }}"
+                               class="btn btn-danger w-100 mb-2">
+                                ✉️ Email orqali bog'lanish
+                            </a>
+                            {% endif %}
+
+                        </div>
+
+                        {% endfor %}
+
+
+                    </div>
+                </div>
+                <!-- ACTIONS -->
+                {% if request.user.is_staff %}
+                <div class="d-flex gap-2 mb-3">
+
+                    <a href="{% url 'ad_update' ad.pk %}" class="btn btn-warning w-100">
+                        O'zgartirish
+                    </a>
+
+                    <a href="{% url 'ad_delete' ad.pk %}" class="btn btn-danger w-100">
+                        O'chirish
+                    </a>
+
+                </div>
+                {% endif %}
+
+                <!-- BACK -->
+                <a href="{% url 'home' %}" class="btn btn-secondary w-100">
+                    Ortga
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

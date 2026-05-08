@@ -1,0 +1,27 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+
+<h1>Chegirma berish</h1>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    {% for ad in ads %}
+        <input type="hidden" name="_selected_action" value="{{ ad.pk }}">
+    {% endfor %}
+
+    <input type="hidden" name="action" value="apply_discount">
+
+    <input type="hidden" name="apply" value="1">
+
+    <button type="submit">
+        Qo'llash
+    </button>
+
+</form>
+
+{% endblock %}

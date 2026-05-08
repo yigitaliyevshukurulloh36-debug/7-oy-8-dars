@@ -1,0 +1,170 @@
+/* RESET */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, sans-serif;
+    transition: background 0.4s ease;
+}
+
+/* ===== PAGE BACKGROUNDS ===== */
+
+/* HOME → KO‘K GRADIENT */
+.home-page {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+/* CATEGORY → YUMSHOQ KULRANG */
+.category-page {
+    background: linear-gradient(135deg, #f5f7fa, #e4e7eb);
+}
+
+/* DETAIL → OQ + ISSIQ TON */
+.ad-detail-page {
+    background: linear-gradient(135deg, #fff1eb, #ace0f9);
+}
+
+/* ===== CATEGORY SIDEBAR ===== */
+
+.category-page .list-group {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.custom-category {
+    transition: all 0.2s ease;
+}
+
+.custom-category:hover {
+    background-color: #e9ecef;
+    transform: translateX(5px);
+}
+
+/* ACTIVE CATEGORY */
+.active-category {
+    background: linear-gradient(135deg, #0d6efd, #6610f2) !important;
+    color: #fff !important;
+    font-weight: 600;
+    border-left: 4px solid #ffc107;
+}
+
+.active-category .badge {
+    background-color: #fff !important;
+    color: #0d6efd !important;
+}
+
+/* ===== CARDS ===== */
+
+.card {
+    transition: all 0.3s ease;
+    border-radius: 14px !important;
+    background: #ffffff;
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+/* IMAGE FIX */
+.card img {
+    object-fit: cover;
+}
+
+/* BUTTON */
+.btn {
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* ===== DETAIL PAGE ===== */
+
+.ad-detail-page .card {
+    border-radius: 18px !important;
+}
+
+.ad-detail-page img {
+    border-radius: 18px 18px 0 0;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+    .card {
+        margin-bottom: 10px;
+    }
+}
+
+/* FORM DESIGN */
+form {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    max-width: 600px;
+    margin: auto;
+}
+
+form input, form textarea, form select {
+    border-radius: 8px !important;
+    border: 1px solid #dee2e6;
+    padding: 10px;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+form input:focus, form textarea:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 2px rgba(13,110,253,0.1);
+}
+
+.delete-card {
+    max-width: 500px;
+    margin: auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.delete-card h1 {
+    color: #dc3545;
+    font-size: 22px;
+}
+
+/* DETAIL EXTRA */
+.ad-detail-page h2 {
+    color: #212529;
+}
+
+.ad-detail-page .card {
+    background: #ffffff;
+}
+
+.ad-detail-page .text-muted {
+    color: #6c757d !important;
+}
+
+/* Logo o'lchamini to'g'rilash */
+.brand-image {
+    max-height: 40px !important;
+    width: auto !important;
+    object-fit: contain !important;
+}
+
+/* Logo va textni tekislash */
+.brand-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px;
+}
+
+/* Text sig'masa kesilmasin */
+.brand-text {
+    font-size: 16px !important;
+    white-space: nowrap;
+}

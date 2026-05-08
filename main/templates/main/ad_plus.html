@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<form method="post" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+
+    {% for field in form %}
+    <div class="mb-3">
+        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+        {{ field }}
+
+        {% if field.errors %}
+        {% for error in field.errors %}
+        <div class="alert alert-danger" role="alert">
+                    {{ error }}
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+    {% endfor %}
+
+
+    <button type="submit" class="btn btn-info">
+
+        {% if '/update/' in request.path %}
+            O'zgartirish
+        {% else %}
+            Saqlash
+        {% endif %}
+
+    </button>
+
+</form>
+
+{% endblock content %}
